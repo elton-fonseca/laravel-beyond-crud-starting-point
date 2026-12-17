@@ -1,6 +1,35 @@
-# Laravel starting point
+# Laravel 13 Starter
 
-This project is a starting point for new Laravel Applications. It builds on the Laravel React starter kit and provides authentication, account settings, and a structure for adding business features.
+This open-source starting point extends the Laravel React starter kit with a PHP and frontend quality pipeline and a coding-agent skill for domain-oriented Laravel development.
+
+## Quality checks
+
+- **Pint** checks PHP formatting.
+- **Larastan** runs PHPStan at level 9 for static analysis.
+- **Rector** checks for PHP and Laravel refactorings in dry-run mode.
+- **Pest 5** runs the test suite, measures code coverage with PCOV, and checks whether tests catch deliberate code changes through mutation testing.
+- **Vite+ and TypeScript** check frontend formatting, lint rules, and types.
+
+`composer verify` runs the PHP checks and requires at least 80% code coverage and an 80% mutation score. Mutation testing targets covered code and excludes selected starter-kit files and service providers.
+
+`composer ci:check` runs the frontend checks, PHP formatting, static analysis, Rector, and the Pest suite.
+
+## Beyond CRUD skill
+
+The `laravel-best-practices-beyond-crud` skill adapts Spatie's book into instructions for coding agents writing, reviewing, or refactoring Laravel PHP. It guides agents to group code by business domain, validate input in typed data objects, and put business logic in actions with an `execute()` method. Controllers, jobs, and commands call those actions. [Laravel Beyond CRUD](https://laravel-beyond-crud.com/)
+
+The skill links to rules for file placement, Eloquent queries, model states, queues, and tests. [Read the project skill](.agents/skills/laravel-best-practices-beyond-crud/SKILL.md)
+
+## Project structure
+
+| Path | Purpose |
+| --- | --- |
+| `src/App/` | HTTP routes, controllers, adapters, and service providers |
+| `src/Domain/` | Business logic grouped by domain, with actions, data objects, and models |
+| `src/Support/` | Shared infrastructure such as global middleware |
+| `resources/js/` | Inertia pages, React components, and layouts |
+| `database/` | Migrations, factories, and seeders |
+| `tests/App/` and `tests/Domain/` | Pest tests that mirror the application and domain layers |
 
 ## Tech stack
 
@@ -10,27 +39,6 @@ This project is a starting point for new Laravel Applications. It builds on the 
 | Frontend | Inertia 3, React 19, TypeScript 5.9, Tailwind CSS 4, shadcn/ui |
 | Build and routing | Vite+ 1.8 (Vite 8), Laravel Wayfinder 0.1 for typed routes |
 | Local runtime | Docker Compose, Apache, Node.js 24, SQLite |
-
-## Implemented features
-
-- Fortify authentication with registration, login, email verification, password reset, two-factor authentication with recovery codes, and passkeys.
-- Admin dashboard for verified users, plus profile editing, account deletion, password changes, and appearance settings.
-- A `GET /example` route that shows how a controller calls a domain action through `execute()`.
-
-## Architecture and project structure
-
-The project groups code by business concept, validates structured input in data objects, and puts business logic in actions so controllers stay small. These conventions are inspired by Spatie's book. [Laravel Beyond CRUD](https://laravel-beyond-crud.com/)
-
-| Path | Purpose |
-| --- | --- |
-| `src/App/` | Application layer with admin routes, controllers, Fortify adapters, and a scaffold for API routes |
-| `src/Domain/` | Business logic grouped by domain, with actions, data objects, and models |
-| `src/Support/` | Shared infrastructure such as global middleware |
-| `resources/js/` | Inertia pages, React components, and layouts |
-| `database/` | Migrations, factories, and seeders |
-| `tests/App/` and `tests/Domain/` | Pest tests that mirror the application and domain layers |
-
-The project skill documents where code belongs and how to write and test it. [laravel-best-practices-beyond-crud](.agents/skills/laravel-best-practices-beyond-crud/SKILL.md)
 
 ## Spatie packages
 
@@ -50,22 +58,14 @@ From this directory, start the app and open <http://localhost:8086>.
 docker compose up -d --build
 ```
 
-The entrypoint installs missing dependencies, sets up `.env` and the app key, runs migrations, and builds missing frontend assets. The bind mount keeps the SQLite database, `.env`, and storage across rebuilds. Verification and password reset emails go to `storage/logs/laravel.log` by default.
+The entrypoint installs missing dependencies, sets up `.env` and the app key, runs migrations, and builds missing frontend assets. The bind mount keeps the SQLite database, `.env`, and storage across rebuilds.
 
-From the repository root, use `docker compose -f laravel-admin-v2/docker-compose.yml up -d --build`. The v1 admin can run alongside it on port `8084`.
-
-## Quality checks
-
-Run the PHP quality checks in the Docker container.
+Run the full PHP quality pipeline in the container.
 
 ```sh
 docker compose exec --user www-data app composer verify
 ```
 
-`composer verify` runs Pint, Larastan (PHPStan level 9), Rector in dry-run mode, and Pest 5. It requires at least 80% code coverage and an 80% mutation score. Docker provides PCOV for coverage. The mutation script excludes selected starter-kit files and service providers.
-
-`composer ci:check` runs Vite+ formatting and lint checks, TypeScript checks, and `composer test` for PHP formatting, static analysis, Rector, and the Pest suite.
-
 ## Laravel Boost for Codex
 
-Laravel Boost provides project guidelines, skills, and an MCP server for Codex. The local `.codex/config.toml` runs `php artisan boost:mcp` via `docker exec -i` in the `laravel` container. Restore the Docker command if `boost:install` or `boost:update` rewrites it. [AGENTS.md](AGENTS.md)
+Laravel Boost provides project guidelines, skills, and an MCP server for Codex. The local Codex configuration runs `php artisan boost:mcp` in the Docker container. Restore the Docker command if `boost:install` or `boost:update` rewrites it. [AGENTS.md](AGENTS.md)
