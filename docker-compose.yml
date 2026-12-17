@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: laravel
+    restart: unless-stopped
+    ports:
+      - '8086:80'
+    volumes:
+      - ./:/var/www/html
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost/up']
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
